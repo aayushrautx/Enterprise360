@@ -1,0 +1,57 @@
+
+name: enterprise360
+
+services:
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.8.2
+    container_name: keycloak
+
+    # See: docs/docker/02-container-restart-policies.md
+    restart: unless-stopped
+
+    # Development mode only.
+    # For production, use the 'start' command instead of 'start-dev'.
+    command: start-dev --http-port=8080 --hostname-strict=false
+
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: admin123
+
+      # PostgreSQL configuration (local host).
+      KC_DB: postgres
+      KC_DB_URL: jdbc:postgresql://host.docker.internal:5432/keycloak
+      KC_DB_USERNAME: keycloak
+      KC_DB_PASSWORD: keycloak123
+
+      # Logging configuration.
+      # Enable both console and file logging.
+      KC_LOG: console,file
+
+      # Log level: TRACE, DEBUG, INFO, WARN, ERROR, FATAL.
+      KC_LOG_LEVEL: INFO
+
+      # Log file location inside the container.
+      KC_LOG_FILE: /opt/keycloak/data/log/keycloak.log
+
+      # # Enable log file rotation.
+      # KC_LOG_FILE_ROTATION_ENABLED: "true"
+      # KC_LOG_FILE_ROTATION_MAX_FILE_SIZE: 10M
+      # KC_LOG_FILE_ROTATION_MAX_BACKUP_INDEX: "5"
+
+      # Daily time-based log rotation.
+      KC_LOG_FILE_ROTATION_ENABLED: "true"
+      KC_LOG_FILE_ROTATION_FILE_SUFFIX: ".yyyy-MM-dd"
+
+      # Disable rotation on container restart.
+      KC_LOG_FILE_ROTATION_ROTATE_ON_BOOT: "false"
+
+    ports:
+      - "8080:8080"
+
+    volumes:
+      # Persist Keycloak logs on the host machine.
+      - ./keycloak-logs:/opt/keycloak/data/log
+
+    # Allow Keycloak container to access PostgreSQL on the host.
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
