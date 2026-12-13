@@ -1,0 +1,40 @@
+name: enterprise360-prod
+
+services:
+  keycloak:
+    build:
+      target: prod
+    restart: unless-stopped
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 2g
+    environment:
+      KC_HOSTNAME: ${KC_HOSTNAME:?required}
+      KC_PROXY_TRUSTED_ADDRESSES: 172.28.0.10/32   # nginx only
+
+  nginx:
+    image: nginx:1.30-alpine
+    restart: unless-stopped
+    security_opt: ["no-new-privileges:true"]
+    environment:
+      NGINX_SERVER_NAME: ${NGINX_SERVER_NAME:?required}
+      NGINX_ADMIN_ALLOW_CIDR: ${NGINX_ADMIN_ALLOW_CIDR:?required}
+    volumes:
+      - ../infra/nginx/templates:/etc/nginx/templates:ro
+      - ../infra/nginx/certs:/etc/nginx/certs:ro
+    ports:
+      - "80:80"
+      - "443:443"
+    networks:
+      default:
+        ipv4_address: 172.28.0.10
+        aliases:
+          - ${NGINX_SERVER_NAME:?required}   # containers reach the public URL internally
+    depends_on:
+      keycloak:
+        condition: service_healthy
+
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: 172.28.0.0/16
