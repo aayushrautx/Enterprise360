@@ -9,18 +9,20 @@ Run all commands from the `Enterprise360` folder.
 ```
 Enterprise360/
 ├── compose/
-│   ├── compose.yaml          # base
+│   ├── compose.yaml           # base
 │   ├── compose.dev.yaml
 │   ├── compose.prod.yaml
 │   ├── .env.example
-│   └── .env                  # local only, never commit
-└── infra/
-    ├── keycloak/
-    │   ├── Dockerfile
-    │   └── config/           # keycloak-dev.conf, keycloak-prod.conf
-    └── nginx/                # production only
-        ├── templates/enterprise360.conf.template
-        └── certs/            # never commit
+│   └── .env                   # local only, never commit
+├── infra/
+│   ├── keycloak/
+│   │   ├── Dockerfile
+│   │   └── config/            # keycloak-dev.conf, keycloak-prod.conf
+│   └── nginx/                 # production only
+│       ├── templates/enterprise360.conf.template
+│       └── certs/             # never commit
+└── scripts/
+    └── mock-server.py         # dev gateway smoke-test target (python mock-server.py)
 ```
 
 ## Prerequisites

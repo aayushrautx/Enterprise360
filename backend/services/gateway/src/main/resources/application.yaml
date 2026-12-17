@@ -4,15 +4,8 @@ server:
 spring:
   cloud:
     gateway:
-      routes:
-        - id: test-route
-          uri: http://localhost:9001
-          predicates:
-            - Path=/test/**
-          filters:
-            - StripPrefix=1
-
-
+      # TODO: add OAuth2 token-relay filter and define service routes here.
+      routes: []
 
 management:
   endpoints:

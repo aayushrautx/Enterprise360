@@ -19,6 +19,11 @@ server {
     ssl_certificate     /etc/nginx/certs/fullchain.pem;
     ssl_certificate_key /etc/nginx/certs/privkey.pem;
     ssl_protocols       TLSv1.2 TLSv1.3;
+    # Mozilla Intermediate profile — covers all modern clients while excluding
+    # weak TLS 1.2 cipher suites. ssl_prefer_server_ciphers off lets TLS 1.3
+    # clients negotiate freely.
+    ssl_ciphers         ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-RSA-AES256-GCM-SHA384:ECDHE-ECDSA-CHACHA20-POLY1305:ECDHE-RSA-CHACHA20-POLY1305:DHE-RSA-AES128-GCM-SHA256:DHE-RSA-AES256-GCM-SHA384;
+    ssl_prefer_server_ciphers off;
     ssl_session_cache   shared:SSL:10m;
 
     client_max_body_size 10m;
@@ -34,6 +39,9 @@ server {
 
     proxy_http_version  1.1;
     proxy_set_header Host              $host;
+    # Single-proxy assumption: Nginx faces the internet directly, so $remote_addr
+    # is the real client IP. If a load balancer is added in front, switch to the
+    # realip module and trust the LB's subnet instead.
     proxy_set_header X-Forwarded-For   $remote_addr;
     proxy_set_header X-Forwarded-Proto https;
     proxy_set_header X-Forwarded-Host  $host;
