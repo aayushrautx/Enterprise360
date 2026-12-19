@@ -78,9 +78,7 @@ pnpm nx run-many -t dev --parallel
 frontend/
 ├── apps/
 │   ├── shell/              ← Next.js 16 (MFE host)
-│   ├── shell-e2e/          ← Playwright e2e for shell
-│   ├── dashboard/          ← React 19 + Vite 8 (MFE remote)
-│   └── dashboard-e2e/      ← Playwright e2e for dashboard
+│   └── dashboard/          ← React 19 + Vite 8 (MFE remote)
 ├── packages/
 │   ├── ui/                 ← Shared React components
 │   └── auth/               ← Shared Keycloak token utilities
@@ -111,7 +109,7 @@ pnpm nx run-many -t build           # build everything
 pnpm nx test shell
 pnpm nx run-many -t test            # test everything
 
-# E2e
+# E2e (only after adding Playwright — see "Adding E2E tests" below)
 pnpm nx e2e shell
 pnpm nx e2e dashboard
 
@@ -134,6 +132,24 @@ pnpm nx g @nx/react:app apps/my-feature --bundler=vite --style=css --no-interact
 
 # 2. Wire it into Module Federation (see SETUP.md for MFE config steps)
 ```
+
+---
+
+## Adding E2E tests
+
+E2E projects were removed to keep the repo lean. Add Playwright back to any app when you are ready to write tests:
+
+```powershell
+# Add Playwright to an existing app
+pnpm nx g @nx/playwright:configuration --project=shell
+pnpm nx g @nx/playwright:configuration --project=dashboard
+
+# Run E2E tests (app must be running first, or use --headed)
+pnpm nx e2e shell
+pnpm nx e2e dashboard
+```
+
+The generator creates `apps/<name>-e2e/` with `playwright.config.mts` and a stub spec. It does **not** restart or change the app itself.
 
 ---
 
