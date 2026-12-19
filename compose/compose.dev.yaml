@@ -10,5 +10,7 @@ services:
       KC_HEALTH_ENABLED: "true"   # needed by the healthcheck
     volumes:
       - ../infra/keycloak/config/keycloak-dev.conf:/opt/keycloak/conf/keycloak.conf:ro
+      # Realm is auto-imported on first start (skipped if realm already exists)
+      - ../infra/keycloak/realms:/opt/keycloak/data/import:ro
     ports:
       - "127.0.0.1:8080:8080"

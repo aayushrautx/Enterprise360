@@ -3,11 +3,11 @@ ARG KEYCLOAK_VERSION=26.8.2
 
 FROM quay.io/keycloak/keycloak:${KEYCLOAK_VERSION} AS base
 
-# ---------- dev: config is bind-mounted by compose ----------
+# ---------- dev: config and realms are bind-mounted by compose ----------
 FROM base AS dev
-RUN mkdir -p /opt/keycloak/data/log
+RUN mkdir -p /opt/keycloak/data/log /opt/keycloak/data/import
 ENTRYPOINT ["/opt/keycloak/bin/kc.sh"]
-CMD ["start-dev"]
+CMD ["start-dev", "--import-realm"]
 
 # ---------- prod build: bake build-time options ----------
 FROM base AS builder
@@ -16,6 +16,8 @@ RUN mkdir -p /opt/keycloak/data/log && /opt/keycloak/bin/kc.sh build
 
 FROM base AS prod
 COPY --from=builder --chown=1000:0 /opt/keycloak/ /opt/keycloak/
+# Bake realm into the image; Keycloak skips import if realm already exists
+COPY --chown=1000:0 realms/ /opt/keycloak/data/import/
 USER 1000
 ENTRYPOINT ["/opt/keycloak/bin/kc.sh"]
-CMD ["start", "--optimized"]
+CMD ["start", "--optimized", "--import-realm"]
