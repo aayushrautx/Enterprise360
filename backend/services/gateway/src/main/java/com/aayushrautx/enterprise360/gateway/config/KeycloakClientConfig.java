@@ -1,6 +1,6 @@
 package com.aayushrautx.enterprise360.gateway.config;
 
-import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.oauth2.client.registration.ClientRegistration;
@@ -9,27 +9,19 @@ import org.springframework.security.oauth2.client.registration.InMemoryReactiveC
 import org.springframework.security.oauth2.client.registration.ReactiveClientRegistrationRepository;
 
 @Configuration
+@EnableConfigurationProperties(KeycloakProperties.class)
 public class KeycloakClientConfig {
 
-    @Value("${app.keycloak.issuer-uri}")
-    private String issuerUri;
-
-    @Value("${app.keycloak.client-id}")
-    private String clientId;
-
-    @Value("${app.keycloak.client-secret}")
-    private String clientSecret;
-
     @Bean
-    public ReactiveClientRegistrationRepository clientRegistrationRepository() {
-        ClientRegistration keycloak = ClientRegistrations
-                .fromOidcIssuerLocation(issuerUri)
+    public ReactiveClientRegistrationRepository clientRegistrationRepository(KeycloakProperties keycloak) {
+        ClientRegistration registration = ClientRegistrations
+                .fromOidcIssuerLocation(keycloak.issuerUri())
                 .registrationId("keycloak")
-                .clientId(clientId)
-                .clientSecret(clientSecret)
+                .clientId(keycloak.clientId())
+                .clientSecret(keycloak.clientSecret())
                 .scope("openid", "profile", "email")
                 .build();
 
-        return new InMemoryReactiveClientRegistrationRepository(keycloak);
+        return new InMemoryReactiveClientRegistrationRepository(registration);
     }
 }
