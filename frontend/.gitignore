@@ -1,0 +1,153 @@
+# ============================================================
+# BUILD OUTPUT
+# ============================================================
+dist/
+tmp/
+out-tsc/
+out/
+build/
+.next/
+test-output/
+storybook-static/
+*.tsbuildinfo
+
+# Vite temp files
+vite.config.*.timestamp*
+
+# ============================================================
+# DEPENDENCIES
+# ============================================================
+node_modules/
+.pnp
+.pnp.js
+
+# ============================================================
+# TEST & COVERAGE
+# ============================================================
+coverage/
+playwright-report/
+test-results/
+*.lcov
+
+# ============================================================
+# ENVIRONMENT FILES
+# Never commit real secrets — use .env.example as the template
+# ============================================================
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+.env.production
+# Keep .env.example — it documents the required variables
+!.env.example
+
+# ============================================================
+# LOGS
+# ============================================================
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+/libpeerconnection.log
+testem.log
+
+# ============================================================
+# NX
+# ============================================================
+.nx/cache
+.nx/workspace-data
+.nx/polygraph
+.nx/self-healing
+.nx/migrate-runs
+
+# ============================================================
+# AI ASSISTANT TOOL — LOCAL CONFIG ONLY
+# Shared prompts / skills / agents / commands are committed.
+# Only generated or machine-local files are ignored here.
+# ============================================================
+
+# Claude Code
+.claude/settings.local.json
+.claude/worktrees/
+
+# Cursor — Nx auto-generates this rule file; don't commit it
+.cursor/rules/nx-rules.mdc
+
+# GitHub Copilot / Nx instructions — auto-generated
+.github/instructions/nx.instructions.md
+
+# Agents CLI local config (config.toml is per-machine)
+.agents/config.toml
+
+# Gemini local config
+.gemini/config.toml
+
+# OpenCode local data (opencode.json at root is project config and IS committed)
+.opencode/cache/
+.opencode/logs/
+
+# ============================================================
+# IDEs & EDITORS
+# ============================================================
+
+# JetBrains (IntelliJ, WebStorm, etc.)
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# Eclipse
+.project
+.classpath
+.c9/
+*.launch
+.settings/
+
+# Sublime Text
+*.sublime-workspace
+*.sublime-project
+
+# VS Code — keep shared config, ignore personal overrides
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+# Vim / Emacs
+*.swp
+*.swo
+*~
+\#*\#
+.#*
+
+# ============================================================
+# OS FILES
+# ============================================================
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Linux
+.directory
+
+# ============================================================
+# MISC
+# ============================================================
+.sass-cache/
+connect.lock
+/typings

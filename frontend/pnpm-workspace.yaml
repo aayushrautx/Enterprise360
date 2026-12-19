@@ -1,0 +1,16 @@
+packages:
+  - 'apps/*'
+  - 'packages/*'
+
+# Packages allowed to run install scripts (pnpm 12+ setting)
+allowBuilds:
+  '@swc/core': true
+  nx: true
+  sharp: false
+  esbuild: false
+
+onlyBuiltDependencies:
+  - '@swc/core'
+  - 'nx'
+  - 'esbuild'
+  - 'lightningcss'

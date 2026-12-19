@@ -1,0 +1,44 @@
+{
+  "name": "@enterprise360/source",
+  "version": "0.0.0",
+  "license": "MIT",
+  "scripts": {
+    "dev:shell": "pnpm nx dev shell",
+    "dev:dashboard": "pnpm nx dev dashboard",
+    "build": "pnpm nx run-many -t build",
+    "test": "pnpm nx run-many -t test"
+  },
+  "private": true,
+  "dependencies": {
+    "next": "~16.4.1",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.14.5",
+    "@babel/preset-react": "^7.14.5",
+    "@nx/devkit": "24.1.0",
+    "@nx/js": "24.1.0",
+    "@nx/next": "24.1.0",
+    "@nx/playwright": "24.1.0",
+    "@nx/react": "24.1.0",
+    "@nx/vite": "24.1.0",
+    "@nx/web": "24.1.0",
+    "@playwright/test": "^1.37.0",
+    "@swc-node/register": "1.11.1",
+    "@swc/cli": "~0.8.1",
+    "@swc/core": "1.15.8",
+    "@swc/helpers": "0.5.18",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^6.0.0",
+    "jiti": "2.4.2",
+    "nx": "24.1.0",
+    "prettier": "^3.8.1",
+    "tslib": "^2.3.0",
+    "typescript": "~6.0.3",
+    "vite": "^8.0.0"
+  },
+  "packageManager": "pnpm@12.18.0"
+}
