@@ -1,5 +1,11 @@
 server:
-  port: 9000
+  port: 7005
+
+app:
+  keycloak:
+    issuer-uri: ${KC_ISSUER_URI}
+    client-id: ${KC_CLIENT_ID}
+    client-secret: ${KC_CLIENT_SECRET}
 
 spring:
   cloud:

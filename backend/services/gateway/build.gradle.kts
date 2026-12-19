@@ -13,6 +13,8 @@ dependencyManagement {
 dependencies {
     implementation(libs.spring.cloud.starter.gateway)
     implementation(libs.spring.boot.starter.actuator)
+    implementation(libs.spring.boot.starter.oauth2.client)
+
     compileOnly(libs.lombok)
     annotationProcessor(libs.lombok)
 
